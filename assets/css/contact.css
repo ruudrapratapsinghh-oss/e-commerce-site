@@ -2,11 +2,11 @@
    ROOT VARIABLES (Same as Index)
 ================================ */
 :root {
-    --accent-blue: #0071e3;
-    --bg-pure: #ffffff;
-    --bg-soft: #f5f5f7;
-    --text-dark: #1d1d1f;
-    --text-gray: #86868b;
+    --accent-blue: #f9b7b7;
+    --bg-pure: #e8d7d7;
+    --bg-soft: #4a4a53;
+    --text-dark: #6d6b6c;
+    --text-gray: #18181d;
     --nav-bg: rgba(255, 255, 255, 0.8);
     --card-shadow: rgba(0, 0, 0, 0.08);
     --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
@@ -17,8 +17,8 @@
 ================================ */
 body.dark-mode {
     --bg-pure: #161617;
-    --bg-soft: #000000;
-    --text-dark: #f5f5f7;
+    --bg-soft: #222020;
+    --text-dark: #f8b5b5;
     --text-gray: #a1a1a6;
     --nav-bg: rgba(22, 22, 23, 0.8);
 }
@@ -51,7 +51,7 @@ body {
 
 /* Dark Mode Card */
 body.dark-mode .contact-container {
-    background: #1c1c1e;
+    background: var(--bg-pure);
     border: 1px solid #2c2c2e;
 }
 

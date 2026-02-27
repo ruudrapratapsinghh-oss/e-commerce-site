@@ -3,18 +3,18 @@
        1. CORE VARIABLES (SAMSUNG STYLE)
        ======================================== */
     :root {
-        --accent-blue: #0071e3;
-        --bg-pure: #ffffff;
-        --bg-soft: #f5f5f7;
-        --text-dark: #1d1d1f;
-        --text-gray: #86868b;
+        --accent-blue: #f9b7b7;
+        --bg-pure: #e8d7d7;
+        --bg-soft: #4a4a53;
+        --text-dark: #6d6b6c;
+        --text-gray: #18181d;
         --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     body.dark-mode {
         --bg-pure: #161617;
-        --bg-soft: #000000;
-        --text-dark: #f5f5f7;
+        --bg-soft: #222020;
+        --text-dark: #f8b5b5;
         --text-gray: #a1a1a6;
     }
 
