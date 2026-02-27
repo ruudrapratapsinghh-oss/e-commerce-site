@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contact Us - TechGeeksHeaven</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="./assets/css/contact.css">
+</head>
+
+<body>
+    
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+
+            <!-- Logo -->
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+            <img src="./assets/img/Gemini_Generated_Image_qgoe9eqgoe9eqgoe.png"
+                 alt="Logo"
+                 width="35"
+                 class="me-2"
+                 style="border-radius: 8px;">
+            <span class="fw-bold">TechGeeksHeaven</span>
+            </a>
+
+            <!-- Right Side Controls -->
+            <div class="d-flex align-items-center order-lg-3">
+
+                <!-- Theme Toggle -->
+                <i class="fa-solid fa-moon" id="theme-toggle"></i>
+
+                <!-- Mobile Toggler -->
+                <button class="navbar-toggler border-0 ms-2"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+
+            <!-- Nav Links -->
+            <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto fw-medium small align-items-center">
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="index.html">
+                        <i class="fa-solid fa-house"></i>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="index.html#about">About</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="index.html#best_sellers">Best Sellers</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link px-3 active" href="#">Contact</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="user-profile.html">
+                        <i class="fa-solid fa-user-gear"></i>
+                    </a>
+                </li>
+            </ul>
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- contact heading -->
+    <div class="container py-5">
+        <div class="contact-container">
+            <div class="contact-header">
+                <h2><i class="fa-solid fa-headset"></i> Contact TechGeeksHeaven</h2>
+                <p>We'd love to hear from you. Fill out the form below and we'll get back to you shortly.</p>
+            </div>
+
+            <!-- Contact Info Cards -->
+            <div class="contact-info">
+                <div class="contact-info-item">
+                    <i class="fa-solid fa-envelope"></i>
+                    <div class="info-content">
+                        <h6>Email Support</h6>
+                        <p>support@techgeeksheaven.com</p>
+                    </div>
+                </div>
+                <div class="contact-info-item">
+                    <i class="fa-solid fa-phone"></i>
+                    <div class="info-content">
+                        <h6>Phone</h6>
+                        <p>+91 98765 43210</p>
+                    </div>
+                </div>
+                <div class="contact-info-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <div class="info-content">
+                        <h6>Address</h6>
+                        <p>TechGeeksHeaven, Innovation Park, Bangalore - 560001</p>
+                    </div>
+                </div>
+            </div>
+
+            <form id="contactForm">
+
+                <!-- Personal Information -->
+                <div class="section-title" style="color: #667eea; font-size: 16px; font-weight: 600; margin-bottom: 20px; padding-top: 20px; border-bottom: 2px solid #f0f0f0;">
+                    <i class="fas fa-user"></i> Personal Information
+                </div>
+                <div class="row">
+                    <div class="col-md-6 form-row">
+                        <label class="form-label"><i class="fas fa-user-circle"></i> Full Name</label>
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-user input-icon"></i>
+                            <input type="text" class="form-control" id="fullName" placeholder="Enter your full name" required>
+                        </div>
+                    </div>
+                    <div class="col-md-6 form-row">
+                        <label class="form-label"><i class="fas fa-envelope"></i> Email Address</label>
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-envelope input-icon"></i>
+                            <input type="email" class="form-control" id="email" placeholder="Enter your email" required>
+                        </div>
+                    </div>
+                    <div class="col-md-6 form-row">
+                        <label class="form-label"><i class="fas fa-phone"></i> Phone Number</label>
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-phone input-icon"></i>
+                            <input type="tel" class="form-control" id="phone" placeholder="Enter phone number" required>
+                        </div>
+                    </div>
+                    <div class="col-md-6 form-row">
+                        <label class="form-label"><i class="fas fa-envelope-open-text"></i> Subject</label>
+                        <select class="form-select" id="subject" required>
+                            <option value="">Select a subject</option>
+                            <option value="general">General Inquiry</option>
+                            <option value="support">Technical Support</option>
+                            <option value="order">Order Status</option>
+                            <option value="return">Returns & Refunds</option>
+                            <option value="billing">Billing Issue</option>
+                            <option value="partnership">Partnership</option>
+                            <option value="feedback">Feedback</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Order Information (Optional) -->
+                <div class="section-title" style="color: #667eea; font-size: 16px; font-weight: 600; margin-bottom: 20px; padding-top: 30px; border-bottom: 2px solid #f0f0f0;">
+                    <i class="fas fa-shopping-cart"></i> Order Information (Optional)
+                </div>
+                <div class="row">
+                    <div class="col-md-6 form-row">
+                        <label class="form-label"><i class="fas fa-box"></i> Order ID</label>
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-tag input-icon"></i>
+                            <input type="text" class="form-control" id="orderId" placeholder="Enter order ID (if applicable)">
+                        </div>
+                    </div>
+                    <div class="col-md-6 form-row">
+                        <label class="form-label"><i class="fas fa-calendar"></i> Order Date</label>
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-calendar input-icon"></i>
+                            <input type="date" class="form-control" id="orderDate">
+                        </div>
+                    </div>
+                </div>
+
+                <!--Your Message -->
+                <div class="section-title" style="color: #667eea; font-size: 16px; font-weight: 600; margin-bottom: 20px; padding-top: 30px; border-bottom: 2px solid #f0f0f0;">
+                    <i class="fas fa-comment-alt"></i> Your Message
+                </div>
+                <div class="form-row">
+                    <label class="form-label"><i class="fas fa-pen"></i> Describe Your Issue</label>
+                    <textarea class="form-control" id="message" rows="5" placeholder="Please describe your issue or question in detail..." required></textarea>
+                </div>
+                <!-- tip -->
+                <div class="info-card">
+                    <p><i class="fas fa-lightbulb"></i> <strong>Tip:</strong> Include your order ID for faster resolution of order-related issues.</p>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-paper-plane"></i> Send Message
+                </button>
+            </form>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="py-5">
+        <div class="container text-center">
+            <p class="mb-0 small text-uppercase tracking-widest">&copy; 2026 TechGeeksHeaven | Minimal Discovery</p>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./assets/js/contact.js"></script>
+
+</body>
+
+</html>

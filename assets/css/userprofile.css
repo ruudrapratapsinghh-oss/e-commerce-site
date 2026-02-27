@@ -1,0 +1,244 @@
+/* =========================================================
+   1️⃣ ROOT THEME VARIABLES (LIGHT MODE DEFAULT)
+   ---------------------------------------------------------
+   Ye global design tokens hain.
+   Future me sirf yaha change karna padega.
+========================================================= */
+
+:root {
+
+    /* Primary Colors */
+    --accent-blue: #4a90e2;
+
+    /* Backgrounds */
+    --bg-fog: #f4f7f6;
+    --bg-pure: #ffffff;
+    --bg-soft: rgba(0, 0, 0, 0.05);
+
+    /* Text Colors */
+    --text-main: #2d3436;
+    --text-muted: #636e72;
+    --text-dark: #2d3436;
+
+    /* Navbar */
+    --nav-bg: rgba(255, 255, 255, 0.95);
+
+    /* UI Effects */
+    --gradient-primary: linear-gradient(135deg, #4a90e2, #357abd);
+    --transition-standard: all 0.3s ease;
+    --transition: all 0.3s ease;
+}
+
+
+/* =========================================================
+   2️⃣ DARK MODE OVERRIDES
+   ---------------------------------------------------------
+   data-theme="dark" lagne par ye variables override honge.
+========================================================= */
+
+[data-theme="dark"] {
+
+    --bg-fog: #0a0a0a;
+    --bg-pure: #1d1d1f;
+    --bg-soft: rgba(255, 255, 255, 0.05);
+
+    --text-main: #f4f7f6;
+    --text-muted: #a0a0a0;
+    --text-dark: #f4f7f6;
+
+    --nav-bg: rgba(10, 10, 10, 0.95);
+    --accent-blue: #465e5c;
+}
+
+
+/* =========================================================
+   3️⃣ GLOBAL BASE STYLES
+========================================================= */
+
+body {
+    background-color: var(--bg-fog);
+    color: var(--text-main);
+    font-family: 'Inter', sans-serif;
+    padding-top: 75px;
+    transition: var(--transition-standard);
+}
+
+
+/* =========================================================
+   4️⃣ NAVBAR SYSTEM
+   ---------------------------------------------------------
+   Bootstrap override + dark mode visibility fix
+========================================================= */
+
+.navbar {
+    background: var(--nav-bg) !important;
+    backdrop-filter: blur(10px);
+    transition: var(--transition-standard);
+}
+
+/* Navbar Text + Icons */
+.navbar .nav-link,
+.navbar i,
+.navbar-brand {
+    color: var(--text-main) !important;
+    transition: var(--transition-standard);
+}
+
+/* Remove default toggler border */
+.navbar-toggler {
+    border: none;
+}
+
+/* Dark mode me toggler white dikhe */
+.navbar-toggler-icon {
+    filter: invert(1);
+}
+
+/* Light mode me normal */
+[data-theme="light"] .navbar-toggler-icon {
+    filter: invert(0);
+}
+
+
+/* =========================================================
+   5️⃣ PROFILE LAYOUT
+========================================================= */
+
+.profile-sidebar,
+.profile-content-box {
+    background: var(--bg-pure) !important;
+    border-radius: 20px;
+    border: 1px solid rgba(128,128,128,0.1);
+    position: sticky;
+    top: 100px;
+}
+
+
+/* =========================================================
+   6️⃣ AVATAR COMPONENT
+========================================================= */
+
+.avatar-circle {
+    width: 50px;
+    height: 45px;
+    background: var(--gradient-primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+
+/* =========================================================
+   7️⃣ PROFILE NAVIGATION
+========================================================= */
+
+.profile-nav li a {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    color: var(--text-dark);
+    text-decoration: none;
+    border-radius: 12px;
+    transition: var(--transition-standard);
+    margin-bottom: 5px;
+}
+
+.profile-nav li a:hover {
+    background: var(--bg-soft);
+    color: var(--accent-blue);
+    transform: translateX(5px);
+}
+
+.profile-nav li a.active {
+    background: rgba(0, 113, 227, 0.1);
+    color: var(--accent-blue);
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   8️⃣ CART SIDEBAR SYSTEM
+   ---------------------------------------------------------
+   Slide-in panel (Premium Apple style)
+========================================================= */
+
+.cart-sidebar {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: 350px;
+    height: 100vh;
+
+    background: var(--bg-pure);
+    color: var(--text-main); /* theme controlled text */
+
+    backdrop-filter: blur(15px);
+    padding: 30px 20px;
+
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+
+    z-index: 3000;
+    box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+
+    transition: var(--transition-standard);
+}
+
+/* Sidebar visible state */
+.cart-sidebar.active {
+    right: 0 !important;
+}
+
+
+/* =========================================================
+   9️⃣ DARK MODE PROFILE FIX
+   ---------------------------------------------------------
+   Old dark-mode class remove karke
+   sirf data-theme system use kar rahe hain
+========================================================= */
+
+[data-theme="dark"] .profile-sidebar {
+    background: #1d1d1f !important;
+}
+
+
+/* =========================================================
+   🔟 TOAST NOTIFICATION SYSTEM
+   ---------------------------------------------------------
+   Lightweight custom toast (no Bootstrap dependency)
+========================================================= */
+
+.custom-toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+
+    background: var(--accent-blue);
+    color: white;
+
+    padding: 15px 20px;
+    border-radius: 8px;
+
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+
+    transition:
+        opacity 0.4s ease,
+        visibility 0.4s ease,
+        transform 0.4s ease;
+
+    z-index: 9999;
+}
+
+/* Visible State */
+.custom-toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}

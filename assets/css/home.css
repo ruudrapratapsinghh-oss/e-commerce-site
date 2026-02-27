@@ -1,0 +1,261 @@
+
+      /* ROOT VARIABLES (Light Theme) */
+      
+      :root {
+          --accent-blue: #0071e3;
+          --bg-pure: #ffffff;
+          --bg-soft: #f5f5f7;
+          --text-dark: #1d1d1f;
+          --text-gray: #86868b;
+          --nav-bg: rgba(255, 255, 255, 0.8);
+          --card-shadow: rgba(0, 0, 0, 0.08);
+          --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1)
+      }
+      
+      /* DARK MODE VARIABLES */
+      
+      body.dark-mode {
+          --bg-pure: #161617;
+          --bg-soft: #000000;
+          --text-dark: #f5f5f7;
+          --text-gray: #a1a1a6;
+          --nav-bg: rgba(22, 22, 23, 0.8);
+          --card-shadow: rgba(255, 255, 255, 0.05);
+      }
+      /* GLOBAL BODY STYLING */
+      
+      body {
+          background-color: var(--bg-soft);
+          color: var(--text-dark);
+          font-family: 'Inter', -apple-system, sans-serif;
+          padding-top: 80px;
+          overflow-x: hidden;
+          transition: background 0.3s ease, color 0.3s ease;
+      }
+      
+      /* NAVBAR */
+      .navbar {
+          background: var(--nav-bg) !important;
+          backdrop-filter: saturate(180%) blur(20px);
+          border-bottom: 1px solid rgba(128, 128, 128, 0.1);
+      }
+      
+      .navbar-brand,
+      .nav-link {
+          color: var(--text-dark) !important;
+      }
+      
+      #theme-toggle {
+          cursor: pointer;
+          font-size: 1.2rem;
+          padding: 10px;
+          border-radius: 50%;
+          background: rgba(169, 8, 8, 0.1);
+      }
+      /* HERO BANNER */
+      .hero-banner {
+          border-radius: 28px;
+          margin: 0 20px;
+          overflow: hidden;
+          box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+      }
+      
+      .banner-img {
+          width: 100%;
+          aspect-ratio: 21 / 9;
+          object-fit: cover;
+      }
+      
+      .banner-overlay-gradient {
+          position: absolute;
+          bottom: 0;
+          width: 100%;
+          height: 60%;
+          background: linear-gradient(to top, var(--bg-soft) 0%, transparent 100%);
+      }
+      /* CARD BASE STYLING */
+      .tech-hero-card,
+      .contact-card,
+      .flip-card-front,
+      .highlight-item {
+          background: var(--bg-pure);
+          border-radius: 24px;
+          border: 1px solid rgba(128,128,128,0.1);
+          transition: var(--transition);
+      }
+      /* FLIP CARD STRUCTURE */
+      
+      /* Outer container */
+      
+      .flip-card {
+          perspective: 1500px;
+      }
+      
+      /* Fixed height ONLY for desktop */
+      @media (min-width: 992px) {
+          .flip-card {
+              height: 480px;
+          }
+      }
+      
+      /* Inner rotating wrapper */
+      .flip-card-inner {
+          position: relative;
+          width: 100%;
+          height: 100%;
+          transition: transform 0.8s;
+          transform-style: preserve-3d;
+      }
+      
+      /* Enable flip on hover (desktop only) */
+      @media (min-width: 992px) {
+          .flip-card:hover .flip-card-inner {
+              transform: rotateY(180deg);
+          }
+      }
+      
+      /* Front & Back faces */
+      .flip-card-front,
+      .flip-card-back {
+          position: absolute;
+          width: 100%;
+          height: 100%;
+          backface-visibility: hidden;
+          border-radius: 24px;
+          overflow: hidden;
+      }
+      /* DESKTOP BACK SIDE (Dark) */
+      
+      @media (min-width: 992px) {
+          
+          .flip-card-back {
+              transform: rotateY(180deg);
+              background: #1d1d1f;
+              color: white;
+              display: flex;
+              flex-direction: column;
+              padding: 25px;
+          }
+          .flip-card-back * {
+              color: white;
+          }
+      }
+      /* MOBILE STACK MODE (No Flip) */
+      @media (max-width: 991px) {
+          
+          .hero-banner {
+              margin: 0 10px;
+              border-radius: 20px;
+          }
+          
+          .banner-img {
+              aspect-ratio: 16 / 9;
+          }
+          
+          /* Remove flip behavior */
+          .flip-card-inner {
+              transform: none !important;
+              display: block;
+          }
+          
+          .flip-card-front,
+          .flip-card-back {
+              position: relative;
+              transform: none !important;
+              backface-visibility: visible;
+          }
+          
+          /* Stack styling */
+          .flip-card-front {
+              border-radius: 24px 24px 0 0;
+          }
+          .flip-card-back {
+              background: var(--bg-pure);
+              color: var(--text-dark);
+              margin-top: -1px;
+              padding: 25px;
+              border-radius: 0 0 24px 24px;
+              display: flex;
+              flex-direction: column;
+              border: 1px solid rgba(128,128,128,0.1);
+              border-top: 1px dashed rgba(128,128,128,0.2);
+          }
+          .flip-card-back * {
+              color: var(--text-dark);
+          }
+          /* Mobile Buy Button Fix */
+          .flip-card-back .btn-light {
+              background-color: var(--accent-blue);
+              color: white;
+              border: none;
+              margin-top: 15px;
+          }
+      }
+      /* IMAGE AREA */
+      .bs-image-area {
+          background: #ffffff;
+          padding: 20px;
+          text-align: center;
+      }
+      body.dark-mode .bs-image-area {
+          background: #2b2b2e;
+      }
+      /* BUTTON */
+      .btn-primary {
+          background: var(--accent-blue);
+          border: none;
+          border-radius: 50px;
+          padding: 12px 30px;
+          font-weight: 600;
+      }
+      
+      .btn-outline-dark {
+          border-radius: 50px;
+          background: var(--accent-blue);
+      }
+      /*footer*/
+      footer {
+          background: var(--bg-soft);
+      }
+      /* DARK MODE INTEGRATED FIXES */
+      /* Muted text readable in dark mode */
+      body.dark-mode .text-muted {
+          color: var(--text-gray) !important;
+      }
+      /* Improve card backgrounds in dark mode */
+      body.dark-mode .highlight-item,
+      body.dark-mode .contact-card,
+      body.dark-mode .tech-hero-card {
+          background: #1c1c1e;
+          border: 1px solid #2c2c2e;
+      }
+      
+      /* Fix flip card text visibility in dark */
+      body.dark-mode .flip-card-front,
+      body.dark-mode .flip-card-back {
+          background: #1c1c1e;
+          border: 1px solid #2c2c2e;
+      }
+      /* MOBILE + DARK MODE STACK FIX */
+      @media (max-width: 991px) {
+          body.dark-mode .flip-card-back {
+              background: #1c1c1e;
+              border: 1px solid #2c2c2e;
+              border-top: 1px dashed #3a3a3c;
+              color: var(--text-dark);
+          }
+          body.dark-mode .flip-card-front {
+              background: #1c1c1e;
+              border: 1px solid #2c2c2e;
+          }
+          body.dark-mode .flip-card-back * {
+              color: var(--text-dark);
+          }
+      }
+      
+      /* BUTTON OUTLINE DARK FIX */
+      body.dark-mode .btn-outline-dark {
+          border-color: #3a3a3c;
+          color: #f5f5f7;
+      }
+      

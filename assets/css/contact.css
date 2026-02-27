@@ -1,0 +1,283 @@
+/* ================================
+   ROOT VARIABLES (Same as Index)
+================================ */
+:root {
+    --accent-blue: #0071e3;
+    --bg-pure: #ffffff;
+    --bg-soft: #f5f5f7;
+    --text-dark: #1d1d1f;
+    --text-gray: #86868b;
+    --nav-bg: rgba(255, 255, 255, 0.8);
+    --card-shadow: rgba(0, 0, 0, 0.08);
+    --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ================================
+   DARK MODE VARIABLES
+================================ */
+body.dark-mode {
+    --bg-pure: #161617;
+    --bg-soft: #000000;
+    --text-dark: #f5f5f7;
+    --text-gray: #a1a1a6;
+    --nav-bg: rgba(22, 22, 23, 0.8);
+}
+
+/* ================================
+   GLOBAL BODY
+================================ */
+body {
+    background-color: var(--bg-soft);
+    color: var(--text-dark);
+    font-family: 'Inter', -apple-system, sans-serif;
+    padding-top: 80px;
+    overflow-x: hidden;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* ================================
+   CONTACT CONTAINER (Index Card Style)
+================================ */
+.contact-container {
+    background: var(--bg-pure);
+    border-radius: 24px;
+    border: 1px solid rgba(128,128,128,0.1);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+    padding: 45px;
+    max-width: 750px;
+    margin: 0 auto;
+    transition: var(--transition);
+}
+
+/* Dark Mode Card */
+body.dark-mode .contact-container {
+    background: #1c1c1e;
+    border: 1px solid #2c2c2e;
+}
+
+/* ================================
+   HEADER
+================================ */
+.contact-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.contact-header h2 {
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.contact-header p {
+    color: var(--text-gray);
+    font-size: 14px;
+}
+
+/* ================================
+   FORM ELEMENTS
+================================ */
+.form-label {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 10px;
+    margin-top: 15px;
+}
+
+.form-control,
+.form-select {
+    border: 1px solid rgba(128,128,128,0.2);
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 14px;
+    background: var(--bg-pure);
+    color: var(--text-dark);
+    transition: var(--transition);
+}
+
+body.dark-mode .form-control,
+body.dark-mode .form-select {
+    background: #2a2a2d;
+    border: 1px solid #3a3a3c;
+    color: var(--text-dark);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 0 3px rgba(0,113,227,0.2);
+}
+
+/* ================================
+   INPUT ICON STYLE
+================================ */
+.input-icon-wrapper {
+    position: relative;
+}
+
+.input-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-gray);
+    font-size: 14px;
+}
+
+.input-icon + .form-control {
+    padding-left: 45px;
+}
+
+/* ================================
+   SUBMIT BUTTON (Index Style)
+================================ */
+.btn-submit {
+    background: var(--accent-blue);
+    border: none;
+    border-radius: 50px;
+    padding: 14px 40px;
+    font-size: 15px;
+    font-weight: 600;
+    color: white;
+    transition: var(--transition);
+    width: 100%;
+}
+
+.btn-submit:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+/* ================================
+   INFO CARD (Aligned with highlight-item)
+================================ */
+.info-card {
+    background: var(--bg-pure);
+    border-radius: 16px;
+    padding: 18px;
+    border: 1px solid rgba(128,128,128,0.1);
+    margin-bottom: 25px;
+}
+
+body.dark-mode .info-card {
+    background: #1c1c1e;
+    border: 1px solid #2c2c2e;
+}
+
+.info-card p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text-gray);
+}
+
+.info-card i {
+    color: var(--accent-blue);
+    margin-right: 8px;
+}
+
+/* ================================
+   CONTACT INFO BOX
+================================ */
+.contact-info {
+    background: var(--accent-blue);
+    border-radius: 20px;
+    padding: 30px;
+    color: white;
+    margin-bottom: 35px;
+}
+
+.contact-info-item {
+    display: flex;
+    margin-bottom: 20px;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.contact-info-item .info-content {
+    flex: 1;
+    min-width: 0;   
+}
+
+.contact-info-item:last-child {
+    margin-bottom: 0;
+}
+
+.contact-info-item i {
+    font-size: 20px;
+    width: 30px;
+}
+
+.contact-info-item p {
+    margin: 0;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.contact-info-item h6 {
+    margin: 0;
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+/*================================
+   TEXTAREA
+================================ */
+textarea.form-control {
+    resize: vertical;
+    min-height: 120px;
+}
+
+@media (max-width: 576px) {
+
+    .contact-container {
+        padding: 25px;
+    }
+
+    .contact-info {
+        padding: 20px;
+    }
+
+    .contact-info-item {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+
+    .contact-info-item i {
+        font-size: 18px;
+        margin-top: 3px;
+    }
+}
+
+/* ================================
+   NAVBAR STYLING
+================================ */
+
+.navbar {
+    background: var(--nav-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: var(--transition);
+}
+
+/* Nav link color */
+.navbar .nav-link,
+.navbar .navbar-brand {
+    color: var(--text-dark);
+    transition: var(--transition);
+}
+
+/* Active link */
+.nav-link.active {
+    color: var(--accent-blue) !important;
+}
+
+/* Toggler visibility fix */
+.navbar-toggler-icon {
+    filter: none;
+}
+
+body.dark-mode .navbar-toggler-icon {
+    filter: invert(1);
+}
+

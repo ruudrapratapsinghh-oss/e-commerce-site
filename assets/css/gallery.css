@@ -1,0 +1,247 @@
+
+    /* ========================================
+       1. CORE VARIABLES (SAMSUNG STYLE)
+       ======================================== */
+    :root {
+        --accent-blue: #0071e3;
+        --bg-pure: #ffffff;
+        --bg-soft: #f5f5f7;
+        --text-dark: #1d1d1f;
+        --text-gray: #86868b;
+        --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    body.dark-mode {
+        --bg-pure: #161617;
+        --bg-soft: #000000;
+        --text-dark: #f5f5f7;
+        --text-gray: #a1a1a6;
+    }
+
+    body { 
+        background-color: var(--bg-soft); 
+        color: var(--text-dark); 
+        font-family: 'Inter', -apple-system, sans-serif; 
+        padding-top: 0px; 
+        transition: background 0.3s ease; 
+        overflow-x: hidden;
+    }
+
+    /* ========================================
+       2. NAVIGATION & MOBILE SCROLL FIX
+       ======================================== */
+    
+       .navbar { 
+         background: var(--nav-bg) !important; 
+         backdrop-filter: saturate(180%) blur(20px); 
+         border-bottom: 1px solid rgba(128, 128, 128, 0.1); 
+         /* Ensure no margin at top */
+         margin-top: 0 !important;
+         top: 0;
+        }
+
+       .category-nav {
+        position: sticky;
+        top: 60px;
+        z-index: 1000;
+        background: var(--bg-pure);
+        backdrop-filter: blur(20px);
+        padding: 12px 0;
+        border-bottom: 1px solid rgba(128, 128, 128, 0.1);
+        width: 100%;
+        /* Subtle shadow to separate from banner */
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    /* Scroll wrapper logic for Portrait Mode */
+    .scroll-wrapper {
+        display: flex !important;
+        flex-wrap: nowrap !important; /* Buttons ko niche girne se rokta hai */
+        overflow-x: auto !important; /* Horizontal scroll enable karta hai */
+        -webkit-overflow-scrolling: touch; /* iOS smooth scroll */
+        gap: 10px;
+        padding: 5px 20px; /* Side padding buttons ko edge se door rakhti hai */
+        width: 100%;
+    }
+
+    /* Hide scrollbar for all browsers */
+    .scroll-wrapper::-webkit-scrollbar {
+        display: none;
+    }
+    .scroll-wrapper {
+        -ms-overflow-style: none;  
+        scrollbar-width: none;  
+    }
+
+    .btn-category {
+        flex: 0 0 auto; /* Buttons ko shrink hone se rokta hai */
+        border: none;
+        background: transparent;
+        padding: 8px 18px;
+        border-radius: 50px;
+        font-weight: 500;
+        color: var(--text-gray);
+        font-size: 14px;
+        transition: var(--transition);
+    }
+
+    .btn-category.active {
+        background: var(--text-dark);
+        color: var(--bg-pure) !important;
+    }
+
+    /* Portrait mode adjustments */
+    @media (max-width: 480px) {
+        .btn-category {
+            padding: 6px 15px;
+            font-size: 13px;
+        }
+        .scroll-wrapper {
+            gap: 8px;
+        }
+    }
+
+    /* ========================================
+       3. GRID & CARDS
+       ======================================== */
+    #gallery-grid { 
+        display: grid; 
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+        gap: 25px; 
+        padding: 20px 0; 
+    }
+
+    .gallery-card { 
+        background: var(--bg-pure); 
+        border-radius: 28px; 
+        border: 1px solid rgba(128,128,128,0.1); 
+        overflow: hidden; 
+        transition: var(--transition); 
+        text-align: center; 
+        height: 100%; 
+    }
+
+    .gallery-card:hover { 
+        transform: translateY(-8px); 
+        box-shadow: 0 30px 60px rgba(0,0,0,0.1); 
+    }
+
+    .prod-img-area { 
+        padding: 30px; 
+        background: #ffffff; 
+        aspect-ratio: 1/1; 
+        display: flex; 
+        align-items: center; 
+        justify-content: center; 
+    }
+
+    .prod-img-area img { 
+        max-width: 85%; 
+        max-height: 220px; 
+        object-fit: contain; 
+        transition: transform 0.6s ease; 
+    }
+
+    /* ========================================
+       4. DARK MODE MODAL FIX (FORCE VISIBILITY)
+       ======================================== */
+    /* 1. DARK MODE HEADER FIX: Text aur button colors ko force visible karna */
+    body.dark-mode .navbar {
+        background: var(--nav-bg) !important;
+    }
+
+    body.dark-mode .navbar-brand,
+    body.dark-mode .navbar-brand span {
+        color: #f5f5f7 !important; /* Force Off-white for logo text */
+    }
+
+    body.dark-mode .nav-link,
+    body.dark-mode .btn-outline-dark {
+        color: #f5f5f7 !important;
+        border-color: #424245 !important;
+    }
+
+    body.dark-mode #theme-toggle {
+        color: #f5f5f7 !important;
+        background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* 2. CATEGORY NAV MOBILE SCROLL FIX: Portrait mode visibility */
+    .category-nav {
+        position: sticky;
+        top: 70px;
+        z-index: 1000;
+        background: var(--bg-pure);
+        backdrop-filter: blur(20px);
+        padding: 8px 0;
+        border-bottom: 1px solid rgba(128, 128, 128, 0.1);
+        width: 100%;
+        overflow: hidden; /* Prevent parent overflow */
+    }
+
+    .scroll-wrapper {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        gap: 12px;
+        padding: 5px 15px;
+        width: 100%;
+        /* Taaki user ko pata chale scroll ho sakta hai */
+        mask-image: linear-gradient(to right, black 85%, transparent 100%);
+    }
+
+    /* Hide scrollbar logic */
+    .scroll-wrapper::-webkit-scrollbar { display: none; }
+    .scroll-wrapper { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .btn-category {
+        flex: 0 0 auto; /* Stop shrinking */
+        border: none;
+        background: transparent;
+        padding: 8px 18px;
+        border-radius: 50px;
+        font-weight: 500;
+        color: var(--text-gray);
+        font-size: 14px;
+        transition: var(--transition);
+    }
+
+    /* 3. MODAL DARK MODE TEXT FIX */
+    body.dark-mode .modal-content {
+        background-color: #1c1c1e !important;
+        color: #ffffff !important;
+    }
+
+    body.dark-mode .modal-header,
+    body.dark-mode .modal-body,
+    body.dark-mode .spec-item strong,
+    body.dark-mode .modal-title {
+        color: #ffffff !important;
+    }
+
+    body.dark-mode .spec-item span {
+        color: #a1a1a6 !important;
+    }
+
+    body.dark-mode .btn-close {
+        filter: invert(1) brightness(2);
+    }
+    /* ========================================
+       5. MOBILE OPTIMIZATIONS
+       ======================================== */
+    @media (max-width: 576px) {
+        .btn-category {
+            padding: 6px 14px;
+            font-size: 13px;
+        }
+        .scroll-wrapper {
+            gap: 8px;
+            padding: 5px 10px;
+        }
+        #gallery-grid { 
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); 
+            padding: 10px 15px;
+        }
+    }

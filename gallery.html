@@ -1,0 +1,70 @@
+<!doctype html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gallery | TechGeeksHeaven Store</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/gallery.css">
+</head>
+
+<body>
+
+    <!-- navigation bar -->
+    <div class="container-md navbar-expand-lg">
+        <nav class="navbar navbar-expand shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">TechGeeksHeaven</a>
+            <div class="d-flex align-items-center">
+                <i class="fa-solid fa-moon me-3" id="theme-toggle"></i>
+                <a href="index.html" class="btn btn-outline-dark btn-sm rounded-pill px-3">Home</a>
+            </div>
+        </div>
+    </nav>
+    </div>
+
+    <!-- filter bar -->
+  <div class="category-nav d-block">
+        <div class="container-fluid"> 
+            <div class="scroll-wrapper">
+                <button class="btn-category active" onclick="filterGallery('all', this)">All</button>
+                <button class="btn-category" onclick="filterGallery('mobile', this)">Mobiles</button>
+                <button class="btn-category" onclick="filterGallery('audio', this)">Audio</button>
+                <button class="btn-category" onclick="filterGallery('laptop', this)">Laptops</button>
+                <button class="btn-category" onclick="filterGallery('accessory', this)">Accessories</button>
+                <button class="btn-category" onclick="filterGallery('gaming', this)">Gaming</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- pop up card container -->
+    <div class="container">
+        <div id="gallery-grid"></div>
+        <!-- pop up card -->
+        <div class="modal fade" id="detailsModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="fw-bold" id="modalTitle">Product Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <img id="modalImg" src="" class="img-fluid mb-4" style="max-height: 200px; object-fit: contain;">
+                    <div id="modalSpecs" class="text-start">
+                        </div>
+                    <button class="btn btn-primary w-100 rounded-pill mt-4 fw-bold" onclick="window.location.href='contact.html'">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/gallery.js"></script>
+
+</body>
+
+</html>
